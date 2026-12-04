@@ -1,0 +1,54 @@
+import proof.basic.sdkvania2
+import proof.basic.ruleset
+
+// Entryway
+// setcounting === decidable on finset combination
+// counting === decidable on finset
+// TODO: refactor to fit the new syntax.
+section grid1_init:
+    - init: => unlock g1 (with given)
+    - unique_g1b5r6 :
+        proof.basic.ruleset.basicrule.unique_region (with proof.basic.ruleset.basicrule.unique_region by region=g1b5, $cord1=$1, $cord2=$2) (with given),
+        g1b5r6 ⊂ g1b5 (with known)
+        => proof.basic.ruleset.basicrule.unique_region (with proof.basic.ruleset.basicrule.unique_region by region=g1b5r6, $cord1=$3, $cord2=$4)
+            (with proof.basic.ruleset.basicrule.unique_subregion by region=g1b5, sub=g1b5r6)
+    - g1b5r6_sum :
+        connect_seq(g1b5r6, $line) (with known)
+        connect(g1r6c3, g1r6c4, $line) (with known) 
+        start_cell(g1r6c1, $line) (with known)
+        is_sum_line($line) (with given)
+        => ∃ $splits, proof.basic.ruleset.quest.sum_line_with_common
+            (with proof.basic.ruleset.quest.sum_line_with_common by sum=$sum, splits=$splits∪{g1b5r6}, line=$1, split=$2) (with axioms)
+    - sum_max: 
+        proof.basic.ruleset.basicrule.solvable,
+        g1b5r6_sum (with g1b5r6_sum by sum=$sum, splits=$splits, line=$line),
+        len(g1b5r6)=3 (with axioms),
+        unique_g1b5r6,
+        proof.basic.ruleset.basicrule.range (with proof.basic.ruleset.basicrule.range by range={1..=6}, cord=$1, cans=$2, region=g1b5r6) (with given),
+        => $sum ≤ 15 (with proof.basic.ruleset.quest.sum_max by sum=$sum, splits=$splits∪{g1b5r6}, split=g1b5r6, range={1..=6}, $n=3)
+
+
+
+    // - eqv_g1_g2: => ∀ $g1g2index ∈ {1, 2, 3, 4, 5, 6}, $g1g2index0 = $g1g2index + 3, g1r_g1g2index_c6 = g2r_g1g2index0_c1 (with known)
+    // - sum_min: proof.basic.ruleset.quest.sum_line (
+    //     with proof.basic.ruleset.quest.sum_line by split={g1b6r6, g1r5c4, g1r5c5},$splits=$splits,
+    //         g1r5c6 ∉ $splits
+    //         connect_seq({g1r6c4, g1r5c4, g1r5c5, g1r6c5, g1r6c6}),
+    //         connect(g1r6c3, g1r6c4)(with given), connect(g1r6c6, g2r9c1)(with given)(with eqv_g1_g2 by g1g2index=6),
+    //         proof.basic.sdkvania2.sdkvania2.unique_sum
+    //         (with known)(with given)(with axioms by type=graph))
+    //     => sum({g1b6r6, g1r5c4, g1r5c5}) ≤ 15 (with proof.basic.ruleset.quest.sum_max by samplesplit={g1b6r6, g1r5c4, g1r5c5}, len=5, range={1,2,3,4,5,6})
+    // - sum_eq_15:
+    //     sum_max, sum_min,
+    //     proof.basic.ruleset.quest.sum_line(with proof.basic.ruleset.quest.sum_line by split=g1b5r6, split={g1b6r6, g1r5c4, g1r5c5}),
+    //     proof.basic.sdkvania2.sdkvania2.unique_sum
+    //     => sum(g1b5r6) = sum({g1b6r6, g1r5c4, g1r5c5}) = 15 (with axioms by type=squeeze)
+    // - binding_g1b5r6: => g1b6r6 := {4, 5, 6} (with axioms by type=setcounting) (with proof.basic.ruleset.basicrule.range by range={1,2,3,4,5,6})
+    // - binding_g1b6: => {g1b6r6, g1r5c4, g1r5c5} := {1,2,3,4,5} (with axioms by type=setcounting) (with proof.basic.ruleset.basicrule.range by range={1,2,3,4,5,6})
+    // - v_g1r6c6:
+    //     binding_g1b6,
+    //     card(g1b6) = card({1,2,3,4,5,6})(with axioms),
+    //     proof.basic.ruleset.basicrule.range (with proof.basic.ruleset.basicrule.range by range={1,2,3,4,5,6}),
+    //     proof.basic.ruleset.basicrule.unique_region (with proof.basic.ruleset.basicrule.unique_region by region=g1b6)
+    //     => g1r6c6=6 (with proof.basic.ruleset.basicrule.unique_existence by c=6,cord=g1r6c6,range={1,2,3,4,5,6},region=g1b6)(with axioms by type=setcounting)
+end
